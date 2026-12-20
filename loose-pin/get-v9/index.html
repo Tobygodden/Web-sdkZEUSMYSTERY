@@ -1,0 +1,25 @@
+<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><meta name=referrer content=no-referrer><title>Mystery of Zeus · v9</title>
+<style>body{background:radial-gradient(ellipse at top,#183c60,#070e20 75%);color:#faf7ed;min-height:95vh;display:grid;place-items:center;font:17px/1.5 system-ui;text-align:center}main{max-width:28em;padding:1em}strong{color:#ffda85;letter-spacing:.2em;font-size:13px}h1{font: bold 38px Georgia}progress{width:90%;accent-color:#5bd9ff}a,button{display:inline-block;background:#ffda85;color:#101727;border-radius:14px;border:0;padding:15px 26px;font:bold 18px system-ui;text-decoration:none} [hidden]{display:none}small{color:#bfcee0}</style>
+<main><strong>LOOSE PIN STUDIOS</strong><h1>Mystery of Zeus</h1>v9 · Math folder · 7 files · 176 MB<p id=statusline role=status>Preparing your download…</p><progress max=15 value=0></progress><p><a hidden download="math.zip">Download math.zip</a><button hidden>Retry</button></p><small>Keep this tab open until ready. Once downloaded, tap math.zip in Files to extract the folder.</small></main>
+<script>
+const label=document.querySelector('#statusline'),bar=document.querySelector('progress'),save=document.querySelector('a'),retry=document.querySelector('button'),parts=[]
+async function load(){
+retry.hidden=true
+if(!/^#[a-f0-9]{64}$/.test(location.hash)){label.textContent='Open the complete private link from your chat.';return}
+try{
+const key=await crypto.subtle.importKey('raw',Uint8Array.from(location.hash.slice(1).match(/../g),v=>parseInt(v,16)),'AES-GCM',false,['decrypt'])
+while(parts.length<15){
+label.textContent='Preparing ZIP · '+Math.round(parts.length*100/15)+'%'
+const r=await fetch(parts.length+'.bin')
+if(!r.ok)throw Error()
+const data=new Uint8Array(await r.arrayBuffer())
+parts.push(await crypto.subtle.decrypt({name:'AES-GCM',iv:data.subarray(0,12)},key,data.subarray(12)))
+bar.value=parts.length
+}
+const file=new Blob(parts,{type:'application/zip'})
+if(file.size!==175965144)throw Error()
+save.href=URL.createObjectURL(file);save.hidden=false;parts.length=0;bar.hidden=true;label.textContent='Ready to save'
+}catch(e){label.textContent='Download interrupted. Tap Retry to continue.';retry.hidden=false}
+}
+retry.onclick=load;load()
+</script>
