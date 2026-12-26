@@ -1,0 +1,96 @@
+.lp{
+ --ink:#101114;--ac:var(--accent,#d1ff39);--h:clamp(64px,8.4dvh,80px);
+ width:min(97%,clamp(770px,68vw,960px));display:grid;position:relative;isolation:isolate;
+ grid-template-columns:13% 7% 16% 13% 6% 11% 6% 13% 7% 7%;
+ grid-template-rows:var(--h);align-items:center;
+ font:700 clamp(16px,1.42vw,21px)/1.1 -apple-system,BlinkMacSystemFont,system-ui,sans-serif;
+ font-variant-numeric:tabular-nums;color:#fff;filter:drop-shadow(0 6px 10px #05051070);
+ user-select:none;-webkit-user-select:none;touch-action:manipulation
+}
+.lp *{box-sizing:border-box}
+.lp:before,.lp .bonus:before{
+ content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(170deg,#24252dfc,#101115fa 40%,#090a0dfc);
+ border:1px solid #ffffff2e;border-bottom:2px solid #08090a;box-shadow:inset 0 1px #ffffff09;
+ border-radius:15px;clip-path:polygon(0 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%)
+}
+.lp button{border:0;appearance:none;font:inherit;color:inherit;background:transparent;padding:0;border-radius:12px;min-width:0;cursor:pointer;display:grid;place-items:center;height:100%;-webkit-tap-highlight-color:transparent;transition:transform .12s,color .16s}
+.lp button:disabled{cursor:default}
+.lp button:disabled:not(.spin){opacity:.56}
+.lp button:active:not(:disabled){transform:scale(.93)}
+.lp button:focus-visible{outline:2px solid white;outline-offset:1px}
+.lp svg{width:23px;pointer-events:none}
+.lp .bonus{isolation:isolate;position:relative;display:flex;gap:4%;justify-content:center;color:var(--ac)}
+.lp .bonus:before{background:linear-gradient(118deg,#303238,#191a20);border-right:0;border-radius:15px 0 0 15px;clip-path:polygon(0 0,100% 0,calc(100% - 12px) 100%,0 100%)}
+.lp .bonus:after{content:'';position:absolute;right:6px;height:72%;width:2px;background:var(--ac);transform:skewX(-10deg)}
+.lp img{width:40%;margin-left:-7%;transition:transform .2s}
+.lp strong{font:italic 950 .81em/.96 system-ui;text-align:left;letter-spacing:-.04em}
+.lp .read{min-width:0;display:grid;gap:4px}
+.lp small{font-size:10px;color:#adb0bd;letter-spacing:.105em;text-transform:uppercase;line-height:1}
+.lp b{min-width:0;white-space:nowrap;letter-spacing:-.035em;line-height:1.25;overflow:hidden}
+.lp .balance{padding-left:4%}
+.lp .win,.lp .bet{text-align:center}
+.lp .win b,.lp [aria-pressed=true]{color:var(--ac)}
+.lp .bet{width:100%}
+.lp .bet small:after{content:'';display:inline-block;width:4px;height:4px;border-top:1.5px solid;border-right:1.5px solid;transform:rotate(-45deg);margin-left:5px}
+.lp .up svg,.lp .down svg{width:32px;padding:7px;border-radius:10px;background:#ffffff0e;box-shadow:inset 0 0 0 1px #ffffff12}
+.lp .spin{justify-self:center;width:min(87%,calc(var(--h)*1.22));height:auto;aspect-ratio:1;border-radius:50%;background:var(--ac);color:#101114;position:relative;box-shadow:0 0 0 4px #101116,0 3px 12px #0008,inset 0 2px 0 #ffffff6e,inset 0 -3px #0003}
+.lp .spin:after{content:'';position:absolute;inset:-6px;border-radius:50%;background:conic-gradient(from 12deg,var(--ac) 0 28%,transparent 28% 50%,var(--ac) 50% 78%,transparent 78%);-webkit-mask:radial-gradient(closest-side,transparent calc(100% - 2px),black calc(100% - 1px));mask:radial-gradient(closest-side,transparent calc(100% - 2px),black calc(100% - 1px))}
+.lp .spin svg{width:61%;stroke-width:2.9}
+.lp .spin[data-kind=stop] svg{width:46%}
+.lp.busy .spin:after,.lp.busy .spin[data-kind=spin] svg{animation:lpturn .78s linear infinite}
+.lp .auto svg{width:26px}
+.lp .turbo{margin-right:14%;position:relative}
+.lp .turbo[aria-pressed=true]:after{content:'';position:absolute;bottom:13%;width:13px;height:3px;background:var(--ac);border-radius:4px}
+@keyframes lpturn{to{transform:rotate(360deg)}}
+@media(hover:hover){.lp button:enabled:not(.spin):hover{color:var(--ac);background:#ffffff08}.lp .bonus:hover img{transform:rotate(-10deg)}.lp .spin:hover{filter:brightness(1.09)}}
+@media(max-height:500px){.lp{--h:52px;font-size:15px}}
+@media(max-width:740px){.lp{font-size:14px}.lp strong{font-size:11px}.lp small{font-size:9px}.lp .bonus{gap:1%}}
+@media(max-width:620px) and (min-height:451px){
+ .lp{width:min(96%,460px);grid-template-columns:22% 14% 28% 12% 10% 14%;grid-template-rows:54px 78px;font-size:16px}
+ .lp:before{background:linear-gradient(#1e1f26fa 53px,#ffffff42 53px,#111216 54px)}
+ .lp .balance{grid-area:1/1/2/3;padding-left:12px}
+ .lp .win{grid-area:1/3}
+ .lp .down{grid-area:1/4}
+ .lp .up{grid-area:1/6}
+ .lp .stake{grid-area:1/5}
+ .lp .up svg,.lp .down svg{width:25px;padding:5px}
+ .lp .bonus{grid-area:2/1}
+ .lp .bonus:before{border-radius:0 0 0 15px}
+ .lp .bonus:after{height:55%}
+ .lp .menu{grid-area:2/2}
+ .lp .spin{grid-area:2/3;width:63px}
+ .lp .auto{grid-area:2/4/3/6}
+ .lp .turbo{grid-area:2/6}
+ .lp .bet small:after{display:none}
+ .lp .read{gap:2px}
+ .lp .bonus{flex-direction:column;padding-right:8px}
+ .lp strong{font-size:10px;white-space:nowrap;letter-spacing:-.02em}
+ .lp strong br{display:none}
+ .lp img{width:34px;margin:0}
+}
+@media(max-width:620px) and (max-height:450px){
+ .lp{grid-template-columns:12% 8% 17% 13% 6% 11% 6% 11% 8% 8%;font-size:13px}
+ .lp .bonus{flex-direction:column;padding-right:7px}.lp strong{font-size:9px}.lp strong br{display:none}.lp .bonus img{width:27px}
+ .lp .up svg,.lp .down svg{width:22px;padding:4px}
+}
+@media(prefers-reduced-motion:reduce){.lp *,.lp .spin:after{animation:none!important;transition:none!important}}
+.lp .read{grid-template-columns:minmax(0,1fr)}
+.lp .stake{grid-template-columns:100%}
+.lp .bonus img{margin:0;width:35%}
+.lp .bonus{padding-right:6px}
+.lp .bonus strong{font-size:.77em}
+@media(max-width:620px) and (min-height:451px){
+.lp{grid-template-columns:21% 14% 23% 11% 19% 12%}
+.lp .bonus img{width:33px}
+.lp .bonus strong{font-size:10px}
+.lp .auto{justify-self:end;width:65%}
+.lp .spin{margin-left:25%}
+}
+@media(max-width:620px) and (max-height:450px){.lp .bonus strong{font-size:8px}}
+@media(min-width:741px){
+.lp .balance{border-right:1px solid #ffffff17;padding-right:6%}
+.lp .win{border-right:1px solid #ffffff17;margin-right:6%}
+}
+@media(max-width:355px){.lp .bonus strong{font-size:8px}.lp .spin{width:56px}}
+.lp button:focus:not(:focus-visible){outline:0}
+.lp .bonus img{aspect-ratio:1;object-fit:contain}
