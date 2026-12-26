@@ -1,0 +1,34 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Loose Pin · Control preview</title>
+<link rel=stylesheet href="./dock.css">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#101117;color:white;font:600 15px system-ui;--accent:#d1ff39}
+body:before{content:'';position:fixed;inset:0;background:linear-gradient(#10102330,#09062218 60%,#07091699),var(--scene) center/cover;z-index:-1}
+header{position:absolute;top:max(10px,env(safe-area-inset-top));left:5%;right:5%;display:flex;align-items:center;justify-content:space-between}
+header img{width:110px;filter:drop-shadow(0 2px 4px #111)}
+button{color:white;background:#202129;cursor:pointer;border:0;border-radius:8px;font:inherit;padding:13px;touch-action:manipulation}
+header button{font-size:12px;background:#0c0f19dd;border:1px solid #fff3;border-radius:30px;padding:10px 15px}
+main{height:100dvh;display:grid;justify-items:center;grid-template-rows:1fr auto;padding:env(safe-area-inset-top) max(env(safe-area-inset-left),env(safe-area-inset-right)) max(14px,env(safe-area-inset-bottom))}
+section{align-self:center;display:grid;justify-items:center;width:100%;position:relative}
+h1{font:900 min(6dvh,7vw) Georgia;margin:0 0 1dvh;text-shadow:0 3px #291132,0 3px 15px black;text-align:center;letter-spacing:-.045em}
+#board{display:flex;width:min(94%,calc(var(--ratio)*61dvh),68vw);aspect-ratio:var(--ratio);background:#0a061bef;box-shadow:0 10px 40px #06021299,inset 0 0 30px #000a;border:3px solid var(--trim);border-radius:12px;overflow:hidden;container-type:inline-size}
+.col{flex:1;min-width:0;border-right:1px solid #fff1;overflow:hidden}
+.track{height:100%}
+.cell{display:grid;place-items:center;height:calc(100% / var(--rows));font:900 calc(71cqw / var(--cols)) Georgia;text-shadow:0 .04em #281c3e,0 .08em #120c22;-webkit-text-stroke:1px #fff6}
+.cell img,.cell svg{width:84%;height:84%;min-height:0;object-fit:contain}
+#status{position:absolute;bottom:-8px;transform:translateY(100%);background:#080911ee;border-radius:5px;font-size:12px;padding:5px 12px;z-index:2}
+#status:empty{display:none}
+dialog{width:min(92%,380px);max-height:90dvh;color:white;background:#101116;border:1px solid #ffffff27;border-radius:18px;padding:20px}
+dialog::backdrop{background:#050511af;backdrop-filter:blur(6px)}
+article{display:grid;gap:9px}
+h2{margin:0 0 14px;font-size:21px}
+#close{float:right;padding:4px 12px;font-size:22px}
+p{margin:5px 0 12px;color:#c7c9d3;font-size:14px}
+.selected{color:#111;background:var(--accent)}
+@media(orientation:portrait){#board{width:min(94%,calc(var(--ratio)*55dvh))}section{padding-top:45px}}
+@media(max-height:500px){#board{width:min(66%,calc(var(--ratio)*58dvh))}header img{width:75px}header button{padding:9px}#status{bottom:0;transform:none}}
+</style>
+<header><img src="../olympus2/lpwhite.webp" alt="Loose Pin"><button id=scene>Demo · Scenes ⇄</button></header>
+<main><section><h1></h1><div id=board></div><div id=status role=status></div></section><nav aria-label="Game controls"></nav></main>
+<dialog><button id=close aria-label=Close>×</button><h2></h2><article></article></dialog>
+<script type=module src="./demo.js"></script></html>
