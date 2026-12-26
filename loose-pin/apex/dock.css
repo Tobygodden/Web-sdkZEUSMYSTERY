@@ -1,0 +1,100 @@
+@font-face{font-family:Space;src:url(./files/space-grotesk-latin-wght-normal.woff2);font-weight:300 700}
+.apex{
+ --lime:#c4fa26;--h:clamp(66px,8.4dvh,82px);--dial:min(11vw,calc(var(--h)*1.39));
+ font:700 clamp(17px,1.56vw,23px)/1 Space,sans-serif;color:#f8f9fa;
+ position:relative;isolation:isolate;display:grid;align-items:center;justify-items:stretch;
+ grid-template-columns:15% 7% 16% 13% 5.5% 9% 5.5% 15% 6.5% 7.5%;
+ grid-template-rows:var(--h);width:min(96%,clamp(790px,69vw,990px));filter:drop-shadow(0 7px 7px #0007);
+ -webkit-user-select:none;user-select:none;touch-action:manipulation
+}
+.apex:before,.apex:after,.apex .bonus:before{content:'';position:absolute;inset:0;z-index:-1}
+.apex:before,.apex:after{left:14%;clip-path:polygon(15px 0,calc(100% - 9px) 0,100% 9px,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%)}
+.apex:before{background:linear-gradient(176deg,#a1a6ab 0,#454951 28%,#0b0b0c 55%,#545963)}
+.apex:after{inset:1px 1px 2px calc(14% + 1px);background:linear-gradient(175deg,#282d33,#15181d 39%,#0d1014);box-shadow:inset 0 -4px #0003}
+.apex button{appearance:none;font:inherit;color:inherit;display:grid;place-items:center;height:100%;cursor:pointer;min-width:0;background:none;padding:0;border:0;transition:transform .17s,color .2s;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.apex button:active:enabled{transform:scale(.93)}
+.apex button:disabled{cursor:default}
+.apex button:disabled:not(.spin,.auto){opacity:.56}
+.apex button:focus-visible{outline:2px solid white;outline-offset:2px}
+.apex svg{width:23px}
+.apex .bonus{position:relative;isolation:isolate;display:flex;gap:2%;padding-right:5%}
+.apex .bonus:before{background:repeating-linear-gradient(104deg,#ffffff08 0 1px,transparent 1px 5px),linear-gradient(110deg,#34393d,#151719 70%);clip-path:polygon(11px 0,100% 0,calc(100% - 15px) 100%,0 100%,0 11px);border-top:1px solid #ffffff60;border-bottom:3px solid #08090b}
+.apex .bonus:after{content:'';position:absolute;width:4px;background:var(--lime);height:100%;right:8px;transform:skewX(-12deg)}
+.apex img{width:44%;transform:rotate(-13deg);filter:drop-shadow(0 3px 2px #0007);transition:transform .25s cubic-bezier(.2,1.6,.3,1)}
+.apex .bonus:is(:hover,:active) img{transform:rotate(3deg) translateY(-3px)}
+.apex em{font:italic 1000 .79em/.95 system-ui;text-align:left;letter-spacing:-.04em}
+.apex small{font:700 10px/1 Space,sans-serif;letter-spacing:.13em;text-transform:uppercase;color:#b4bac4}
+.apex .meter{display:grid;gap:5px;min-width:0;grid-template-columns:100%}
+.apex b{white-space:nowrap;letter-spacing:-.04em;line-height:1.14;overflow:hidden;font-variant-numeric:tabular-nums}
+.apex .win{padding-left:13%;border-left:1px solid #ffffff22}
+.apex .win b,.apex [aria-pressed=true],.apex [aria-pressed=true] small{color:var(--lime)}
+.apex .bet{text-align:center;width:100%;gap:3px}
+.apex .stake{grid-template-columns:100%}
+.apex :is(.stake,.up,.down){background:#05070a91;height:73%;border-block:1px solid #ffffff1c}
+.apex .up{border-radius:0 10px 10px 0}
+.apex .down{border-radius:10px 0 0 10px}
+.apex :is(.up,.down) svg{width:min(80%,31px);padding:6px;background:linear-gradient(#30343c,#202328);border-radius:7px;box-shadow:inset 0 1px #fff2,0 2px 2px #0007}
+.apex .spin{justify-self:center;position:relative;width:var(--dial);height:var(--dial);border-radius:50%;background:linear-gradient(135deg,#454951,#111317 40%,#262a31);box-shadow:0 0 0 3px #090b0d,inset 0 1px #d9e2ee,0 4px 8px #000b;color:#0c1014}
+.apex .spin:before,.apex .spin:after{content:'';position:absolute;border-radius:50%}
+.apex .spin:before{inset:5%;background:conic-gradient(from 225deg,var(--lime) 0 28%,transparent 28% 30%,var(--lime) 30% 33%,transparent 33% 35%,var(--lime) 35% 36%,transparent 36% 50%,var(--lime) 50% 78%,transparent 78% 80%,var(--lime) 80% 83%,transparent 83% 85%,var(--lime) 85% 86%,transparent 86%),repeating-conic-gradient(#88909c 0 1deg,transparent 1deg 6deg)}
+.apex .spin:after{inset:12%;background:linear-gradient(160deg,#fff 25%,#e3e7ed);box-shadow:0 0 0 3px #0b0c0f,inset 0 -3px #afb4b8}
+.apex .spin svg{width:55%;z-index:1}
+.apex .spin rect,.apex .auto strong,.apex.stopping :is(.spin g,.auto svg){display:none}
+.apex.stopping :is(.spin rect,.auto strong){display:block}
+.apex.stopping .spin:before{background:conic-gradient(var(--lime) var(--progress),#393e46 0)}
+.apex.busy:not(.stopping) .spin:before,.apex.busy:not(.stopping) .spin svg{animation:turn .9s linear infinite}
+@keyframes turn{to{transform:rotate(360deg)}}
+.apex :is(.auto,.turbo){align-content:center;gap:5px}
+.apex .auto svg{width:25px}
+.apex .turbo{margin-right:17%}
+.apex :is(.auto,.turbo) small{font-size:9px;letter-spacing:.075em}
+.apex .auto strong{color:var(--lime)}
+@media(hover:hover){.apex button:enabled:not(.spin):hover{color:var(--lime)}}
+@media(max-height:530px){.apex{--h:54px;font-size:15px}.apex small{font-size:9px}}
+@media(max-width:715px){.apex{font-size:14px}.apex em{font-size:10px}.apex .win{padding-left:6%}.apex :is(.up,.down) svg{padding:4px}}
+@media(max-width:620px) and (min-height:451px){
+.apex{width:min(95%,460px);--dial:72px;grid-template-columns:22% 13% 22% 11% 20% 12%;grid-template-rows:56px 87px;font-size:16px}
+.apex:before{left:0}
+.apex:after{left:1px;background:linear-gradient(#14171c 54px,#393d44 54px,#20242a 55px,#0c0f14)}
+.apex .balance{grid-area:1/1/2/3;padding-left:14px}
+.apex .win{grid-area:1/3}
+.apex .down{grid-area:1/4}
+.apex .stake{grid-area:1/5}
+.apex .up{grid-area:1/6;margin-right:5px}
+.apex .menu{grid-area:2/2}
+.apex .bonus{grid-area:2/1;flex-direction:column;padding:0 9px 0 0;gap:3px}
+.apex .bonus:before{clip-path:polygon(0 0,100% 0,calc(100% - 15px) 100%,0 100%)}
+.apex .bonus:after{transform:skewX(-10deg);width:3px}
+.apex img{width:37px}
+.apex em{font-size:10px}
+.apex em br{display:none}
+.apex em{word-spacing:2px}
+.apex .spin{grid-area:2/3;margin-left:33%}
+.apex .auto{grid-area:2/4/3/6;justify-self:end;width:65%}
+.apex .turbo{grid-area:2/6}
+.apex small{font-size:9px}
+.apex :is(.auto,.turbo) small{font-size:8px}
+.apex .meter{gap:3px}
+}
+@media(max-width:355px){.apex{--dial:62px;font-size:14px}.apex em{font-size:8px}}
+@media(max-width:620px) and (max-height:450px){.apex small{font-size:8px}.apex em{font-size:9px}.apex .bonus img{width:36%}}
+.apex.quiet *,.apex.quiet *:before{transition:none!important;animation:none!important}
+@media(prefers-reduced-motion:reduce){.apex *,.apex *:before{transition:none!important;animation:none!important}}
+body dialog{--accent:#c4fa26;font-family:Space,system-ui;background:linear-gradient(155deg,#22272d,#0d1015 70%);border-radius:14px;border-top:1px solid #ffffff60}
+body dialog:before{color:var(--accent);letter-spacing:.14em}
+body dialog h2{font:700 28px/1.1 Space;letter-spacing:-.05em}
+body dialog button{font:700 16px Space;border-radius:8px}
+body dialog article button.selected{background:var(--accent)}
+body dialog article button:after{color:var(--accent)}
+body dialog .bets button.selected:before{content:'✓';margin-right:8px}
+body dialog article button:active{transform:scale(.97)}
+.apex .stake{border-radius:0}
+.apex .spin{border-radius:50%}
+.apex .bonus{padding-left:4%}
+.apex img{width:41%}
+@media(max-width:620px) and (min-height:451px){
+.apex:before,.apex:after{clip-path:polygon(10px 0,calc(100% - 9px) 0,100% 9px,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%,0 10px)}
+.apex .bonus{justify-content:center;padding-left:0}
+.apex .bonus img{width:36px}
+.apex .spin{margin-left:34%}
+}
