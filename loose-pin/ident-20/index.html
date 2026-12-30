@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#07080a">
+<title>Loose Pin — Expect Trouble</title>
+<link rel="icon" href="./lpmark.webp">
+<style>
+@font-face{font-family:LP;src:url(./type.woff2);font-weight:700;font-display:swap}
+*{box-sizing:border-box}
+body{margin:0;background:#060709;color:white;font:700 16px LP,sans-serif;overflow:hidden;touch-action:manipulation;-webkit-user-select:none;user-select:none}
+main,#sky,canvas,#haze{position:absolute;inset:0;width:100%;height:100%;overflow:hidden}
+main{background:radial-gradient(ellipse 66% 62% at 40% 46%,#171c16,#0b0d0e 52%,#050607)}
+#sky{opacity:0;background:#132c5c url(terrace.webp) center/cover;display:grid;place-items:center;will-change:transform,opacity}
+#sky:before{content:'';position:absolute;inset:0;background:linear-gradient(#000a2511,#0b113b33 56%,#070b22ee)}
+#sky img{width:min(76vw,75vh,690px);position:relative;bottom:4%;filter:drop-shadow(0 10px 12px #040b27aa)}
+#haze{background:radial-gradient(ellipse closest-side,#baff1121,transparent);opacity:0}
+canvas{pointer-events:none}
+nav{position:absolute;bottom:max(6vh,env(safe-area-inset-bottom));left:50%;transform:translate(-50%,16px);opacity:0;visibility:hidden;display:flex;gap:8px;align-items:center;transition:opacity .27s,transform .35s}
+.done nav{visibility:visible;opacity:1;transform:translate(-50%,0)}
+button{font:inherit;letter-spacing:1.5px;white-space:nowrap;border:1px solid #ffffff55;background:#080d22dd;min-height:48px;min-width:48px;border-radius:30px;color:white;display:flex;align-items:center;justify-content:center;gap:9px;cursor:pointer}
+#replay{background:#d0ff06;color:#080910;padding:0 23px;border:0}
+button:active{transform:scale(.96)}
+button:focus-visible{outline:3px solid white;outline-offset:3px}
+svg{width:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#status{position:absolute;top:50%;text-align:center;width:100%;letter-spacing:3px}
+@media(max-height:430px){nav{bottom:4vh}#sky img{width:54vh;bottom:9%}}
+@media(prefers-reduced-motion:reduce){nav{transition:none}}
+</style>
+<main>
+<div id="sky"><img alt="Mystery of Zeus" src="./mystery_of_zeus.webp"></div>
+<div id="haze"></div>
+<canvas aria-label="Loose Pin. Expect trouble."></canvas>
+<div id="status" role="status">LOOSE PIN</div>
+<nav aria-label="Preview controls">
+<button id="sound" aria-label="Play with sound" title="Enable sound and replay"><svg viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3z"/><path id="waves" d="M16 10l5 5m0-5-5 5"/></svg></button>
+<button id="replay"><svg viewBox="0 0 24 24"><path d="M4 11a8 8 0 1 1 2 7M4 5v6h6"/></svg>REPLAY</button>
+<button id="slow" title="Replay at half speed" aria-label="Replay at half speed">½×</button>
+</nav>
+</main>
+<script type=module src="./ident.js"></script>
+</html>
