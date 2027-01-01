@@ -1,0 +1,20 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="icon" href="./SCATTER.webp"><title>Zeus • Lightning throw | Loose Pin</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#070c18;color:white;font:14px system-ui,sans-serif;height:100dvh;display:grid;place-content:center;--a:#90ebff}
+main{width:min(100vw,calc((100dvh - 148px)*1.51 + 4vw),1300px);padding:0 2vw}header,footer,nav{display:flex;align-items:center;gap:10px}header{padding:12px 0;justify-content:space-between;font-size:11px;letter-spacing:.16em;font-weight:700;color:#dabb78}
+#scene{position:relative;overflow:hidden;aspect-ratio:1080/712;background:linear-gradient(#060a2b91,#0e244926 62%,#10183177),url(terrace.webp) center/cover;border-radius:16px;isolation:isolate}
+#shot{inset:0;}#shot:before{content:"";position:absolute;inset:0;background:linear-gradient(#0c052e,#34182b);opacity:var(--pull,0)}#scene>*,#shot>*{position:absolute;pointer-events:none}#body{width:55.556%;left:0;top:0}#limb{width:50.926%;left:18.51852%;top:0}#fx{width:100%;inset:0}
+#target{width:16%;top:32.5%;left:70%;filter:drop-shadow(0 3px 9px #201533)}
+#mark{width:21%;aspect-ratio:1;left:67.5%;top:28.7%;border-radius:50%;background:radial-gradient(closest-side,#0d1432c9 40%,transparent);transform:scale(1.42)}
+#sky{inset:0;background:radial-gradient(ellipse at 39% 30%,var(--a),transparent 56%);opacity:0}
+footer{padding:10px 0;color:var(--a);font-size:12px;letter-spacing:.1em}input{min-width:0;flex:1;accent-color:var(--a);height:24px}output{min-width:95px;text-align:right;font-variant-numeric:tabular-nums}
+button{font:600 14px system-ui;background:#182238;color:#eff6ff;border:1px solid #ffffff24;border-radius:24px;min-height:44px;padding:0 17px;cursor:pointer}button[aria-pressed=true],#play{background:var(--a);color:#0b1323}#play{min-width:90px}#sound{margin-left:auto}#phase{color:white}
+@media(max-width:650px){main{padding:0 8px}nav{gap:6px;flex-wrap:wrap}button{font-size:12px;padding:0 11px}header{font-size:10px}#play{min-width:65px}#sound{margin-left:0}}
+@media(max-height:590px){main{width:min(100vw,calc((100dvh - 88px)*1.52 + 4vw))}header{display:none}footer{padding:2px}button{min-height:36px}}
+</style><main>
+<header><span>LOOSE PIN　 /　 ZEUS　 6.6</span><span id="phase">LIGHTNING THROW</span></header>
+<section id="scene"><div id="shot"><div id="sky"></div><div id="mark"></div><img id="target" src="./SCATTER.webp" alt="Scatter"><canvas id="limb" width="1100" height="1040"></canvas><canvas id="body" width="1200" height="1520"></canvas><canvas id="fx" width="1620" height="1068"></canvas></div></section>
+<footer><input type="range" aria-label="Throw position" min="0" max="2620" value="0"><output>0.00 / 2.62 s</output></footer>
+<nav><button id="play">Play</button><button id="replay">Replay</button><button id="speed">1×</button><button id="gold" aria-pressed="false">Gold</button><button id="sound" aria-pressed="false">Sound off</button></nav>
+</main><script type="module" src="./cast.js"></script></html>
