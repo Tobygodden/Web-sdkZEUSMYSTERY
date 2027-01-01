@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Mystery of Zeus • Symbol studio</title><link rel="icon" href="./WILD.webp">
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100dvh;display:grid;place-items:center;background:#060914;color:#f3f6ff;font:14px system-ui,sans-serif}
+body:before{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(#081233a1,#06091bee 66%,#070b17),url(./terrace.webp) center/cover}
+main{width:min(94vw,1180px);padding:16px 0}
+header,nav,footer,.time{display:flex;align-items:center;justify-content:space-between;gap:10px}
+header{font-size:11px;letter-spacing:.19em;color:#f3cf80;font-weight:650}header img{width:135px;filter:grayscale(1) brightness(1.3)}
+h1{font:normal clamp(22px,3.2vw,40px) Georgia,serif;text-align:center;margin:2vh 0 3vh;color:#fff3d7;letter-spacing:.065em;text-shadow:0 2px 9px #000}
+section{display:flex;justify-content:center;gap:1.3vw}
+button,input{cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button{font:600 14px system-ui,sans-serif;border:1px solid #fff2;color:inherit;background:#171f35;padding:0 17px;border-radius:28px;min-height:44px}
+button:hover{border-color:#ffdc90}button:focus-visible{outline:2px solid #82eafa}
+button[aria-pressed=true],#play{color:#181229;background:#ffda88;border-color:#ffe1a4}
+.card{isolation:isolate;position:relative;width:min(30vw,46dvh,373px);padding:0;background:linear-gradient(155deg,#11214a,#080b24 60%);border:1px solid #bb95525e;border-radius:19px;box-shadow:inset 0 0 0 4px #080f22,0 8px 20px #02082066;overflow:hidden}
+.card:before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(closest-side at 50% 45%,#4541a459,transparent)}
+.card:after{content:"";position:absolute;inset:7px;z-index:-1;border:1px solid #b99a5926;border-radius:13px}
+.card canvas{width:100%;aspect-ratio:1;display:block}
+.card span{display:block;font:normal clamp(12px,1.35vw,17px) Georgia,serif;color:#ffe1a4;letter-spacing:.2em;margin:-1% 0 7%;text-transform:uppercase}
+.card span:before,.card span:after{content:'◆';font-size:.53em;vertical-align:middle;margin:0 10px;color:#c79850}
+.card[hidden]{display:none}
+section.solo .card{width:min(82vw,52dvh,520px);background:linear-gradient(155deg,#11214a,#080b24 60%)}
+section.solo .card span{margin-bottom:5%}
+.time{margin:2.4vh 0 1.5vh;font-size:12px;color:#adc4dc;font-variant-numeric:tabular-nums}
+input{width:100%;min-width:0;accent-color:#ffda88;height:24px}nav{justify-content:center}#play{min-width:88px}
+footer{justify-content:center;color:#aabcda;margin-top:2.5vh;font-size:12px}
+@media(max-width:660px){header img{width:106px}button{font-size:12px;padding:0 11px}nav{flex-wrap:wrap;gap:7px}.card span{font-size:10px;letter-spacing:.12em;margin-bottom:12px}.card span:before,.card span:after{display:none}.card{border-radius:10px}.card:after{inset:4px}#play{min-width:62px}}
+@media(orientation:portrait) and (max-width:660px){section:not(.solo){flex-wrap:wrap;gap:8px}.card{width:min(44vw,26dvh)}.card:first-child{margin:0 19vw}section.solo .card{margin:0}h1{margin:12px 0}footer{margin-top:9px}.time{margin:9px 0}main{padding:6px 0}}
+@media(max-height:550px) and (orientation:landscape){main{padding:4px 0}h1,footer{display:none}header{margin:0 0 5px}header img{width:98px}.time{margin:4px 0}.card,section.solo .card{width:min(30vw,52dvh)}.card span{font-size:11px}nav{gap:6px}button{padding:0 13px;min-height:38px}}
+</style>
+<main>
+<header><img src="./lplogo.webp" alt="Loose Pin"><span>SYMBOL STUDIO　 /　 6.9</span></header>
+<h1>Mystery of Zeus</h1>
+<section>
+<button class="card" aria-label="Focus Wild"><canvas width="672" height="672"></canvas><span>Wild</span></button>
+<button class="card" aria-label="Focus Swords"><canvas width="672" height="672"></canvas><span>Swords</span></button>
+<button class="card" aria-label="Focus Scatter"><canvas width="672" height="672"></canvas><span>Scatter</span></button>
+</section>
+<div class="time"><output>0.00</output><input type="range" min="0" max="1200" value="0" aria-label="Animation time"><span>1.20s</span></div>
+<nav><button id="play">Play</button><button id="again">Replay</button><button id="speed" aria-label="Playback speed">1×</button><button id="loop" aria-pressed="false">Loop</button><button id="sound" aria-pressed="false">Sound</button></nav>
+<footer>Tap a symbol to inspect its animation.</footer></main>
+<script type="module" src="./show.js"></script></html>
