@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><link rel="icon" href="./lpmark.webp"><title>Zeus · Motion Studio</title>
+<style>
+*{box-sizing:border-box}body{background:radial-gradient(ellipse at 22% 0,#1e3559,transparent 66%),#060b19;color:#fff;margin:0;min-height:100svh;display:grid;place-items:center;font:15px system-ui,sans-serif}
+main{width:min(94vw,1190px,149svh);padding:16px 0}
+header,nav,.time,footer{display:flex;align-items:center;gap:10px}
+header,footer{justify-content:space-between}header{margin:0 0 16px;font-size:11px;letter-spacing:.18em;color:#ceddf6}
+header img{width:136px;filter:grayscale(1) brightness(1.5)}
+article{display:grid;grid-template-columns:1fr 25%;gap:18px}
+section{position:relative;overflow:hidden;isolation:isolate;aspect-ratio:1080/760;background:linear-gradient(#02082e60,transparent 50%,#110d2438),url(terrace.webp) center/cover;border-radius:18px;border:1px solid #dbc18082}
+section>*{position:absolute;pointer-events:none}
+#shade,#sky,#fx{inset:0;width:100%;height:100%}
+#shade{background:linear-gradient(#111236,#26093155)}
+#sky{background:radial-gradient(ellipse at 51% 16%,var(--light),transparent 63%)}
+#arm{left:18.51852%;width:50.92593%;height:68.42105%}
+#body{left:0;top:0;width:55.55556%;height:100%}
+#arm,#body,#fx{top:4%}
+#target{width:17%;left:69.46%;top:33.635%;filter:drop-shadow(0 5px 6px #0b04297a)}
+#target.award{width:39%;left:58.46%;top:27.21%;height:37%;object-fit:contain}
+#name{bottom:4%;right:3.5%;color:white;text-align:right;text-shadow:0 2px 4px #16152b;font: bold clamp(19px,3vw,38px) Georgia,serif}
+small{display:block;font:700 11px system-ui;letter-spacing:.18em;color:#ffe3a3;text-transform:uppercase;margin-bottom:4px}
+aside{display:grid;grid-template-rows:repeat(9,1fr);gap:6px;min-width:0}
+button{font:600 14px system-ui;color:#e2ebff;background:linear-gradient(#1c2941,#131c30);border-radius:11px;border:1px solid #334563;cursor:pointer;touch-action:manipulation;min-height:40px;padding:0 16px}
+button:active{transform:scale(.97)}aside button{text-align:left;display:flex;align-items:center;gap:14px}
+button b{color:#829abc;font:12px monospace}
+button[aria-pressed=true],#play{color:#141529;background:linear-gradient(130deg,#fff1b6,#f2b952);border-color:#ffdf8e}
+button[aria-pressed=true] b{color:#715222}
+.time{margin:13px 0;color:#d7e7ff;font:13px monospace}
+input{flex:1;min-width:30px;accent-color:#ffcf74;height:30px;cursor:pointer;margin:0}
+nav button{flex:1;padding:0 5px}
+footer{font-size:12px;color:#99aecf;margin-top:13px}
+#note{margin:0}
+@media(max-width:820px),(orientation:portrait){
+main{width:min(94vw,85svh);padding:10px 0}article{grid-template-columns:100%;gap:10px}
+aside{grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr)}
+aside button{justify-content:center;padding:0 3px;font-size:13px}
+button b{display:none}nav{gap:4px}nav button{font-size:12px;padding:0 2px}header{font-size:9px;margin-bottom:10px}
+header img{width:99px}.time{margin:6px 0}footer{font-size:11px}small{font-size:9px}}
+@media(orientation:landscape) and (max-height:590px){
+main{width:min(96vw,175svh);padding:4px 0}article{grid-template-columns:1fr 38%;gap:8px}aside{grid-template-columns:repeat(2,1fr);grid-template-rows:repeat(5,1fr);gap:4px}
+aside button:first-child{grid-column:span 2}button b,header,footer{display:none}button{min-height:30px;font-size:12px;padding:0 3px;justify-content:center}.time{margin:1px 0}nav{gap:5px}}
+</style></head>
+<body><main>
+<header><img src="./lplogo.webp" alt="Loose Pin">MOTION STUDIO　 /　 7.7.1</header>
+<article>
+<section aria-label="Zeus animation">
+<div id="shade"></div><div id="sky"></div>
+<canvas id="arm" width="1100" height="1040"></canvas>
+<canvas id="body" width="1200" height="1520"></canvas>
+<img id="target" hidden alt="">
+<canvas id="fx" width="1620" height="1140"></canvas>
+<div id="name"><small id="phase">Loading</small><span id="title">Zeus</span></div>
+</section>
+<aside aria-label="Choose a reaction"></aside></article>
+<div class="time"><output>0.00</output><input type="range" min="0" step="1" value="0" aria-label="Animation time"><span id="end">0.00</span></div>
+<nav><button id="play">Play</button><button id="again">Replay</button><button id="speed" aria-label="Playback speed">1×</button><button id="loop" aria-pressed="false">Loop</button><button id="sound" aria-pressed="false">Sound</button></nav>
+<footer><p id="note">Drag the timeline to inspect a pose.</p><span>ZEUS</span></footer>
+</main><script type="module" src="./studio.js"></script></body></html>
